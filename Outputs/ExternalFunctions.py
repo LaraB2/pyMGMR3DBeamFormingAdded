@@ -1,3 +1,4 @@
+import numpy as np
 def e_geo(traces, x, y):
     """
     Calculate the geomagnetic component from the electric field in the shower plane,

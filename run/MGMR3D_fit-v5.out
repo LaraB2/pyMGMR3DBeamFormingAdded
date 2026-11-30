@@ -1,0 +1,194 @@
+   ----- MGMR3D_fit release of v5.1, March 2023      -------------------------
+   ----- run on 22/10/2026 , started at 10:21:57.202 -------------------------
+Mesh in height, number=2000, stepsize=10.0[m], max height=20.0[km]
+Mesh in distance from core, number= 75, stepsize= 10.0[m]
+ (L,R) parametrization used for long. sh. profile with L=   220.00000000000000      , R=  0.29999999999999999     
+&SHPARS
+ OUTFILELABEL="v5        ",
+ TEST=F,
+ ATMHEI_DIM=2000       ,
+ ATMHEI_STEP=  10.000000000000000     ,
+ SELECTFH=4          ,
+ LAM_TC=  5.0000000000000003E-002,
+ LAM_100=  7.0000000000000000     ,
+ XDEPALPHA=  0.0000000000000000     ,
+ INTEGRATECURRENT= -1.0000000000000000E-002,
+ PANCAKEINCFIELD= 0.40999999999999998     ,
+ OBSDIST_DIM=75         ,
+ OBSDIST_STEP=  10.000000000000000     ,
+ TTRACE_STEP=  2.0000000000000000E-002,
+ LAMX= 0.29999999999999999     ,
+ U0= 0.23999999999999999     ,
+ A_CHX=  2.5000000000000000     ,
+ J0Q= 0.22000000000000000     ,
+ PADDING=5000       ,
+ D_ESMOOTH=  2.0000000000000000     ,
+ ALTERNATIVESMOOTH=F,
+ U0= 0.23999999999999999     ,
+ F_LIM=  1.0000000000000000     ,
+ NU_MIN=  48.000000000000000     ,
+ NU_MAX=  300.00000000000000     ,
+ SAMPLINGTIME=  1.0000000000000000     ,
+ STPARRANGE=150        ,
+ VOLTAGES=F,
+ RH0=  2.9200000000000000E-004,
+ MOLIERERADIUS=  0.0000000000000000     ,
+ J0T=  14.770000000000000     ,
+ GROUNDLEVEL=  0.0000000000000000     ,
+ X_0=  220.00000000000000     ,
+ X_MAX=  900.00000000000000     ,
+ RNRMA=  2.5000000000000000     ,
+ RNRMB= 0.50000000000000000     ,
+ ZEN_SH=  43.000000000000000     ,
+ AZI_SH=  0.0000000000000000     ,
+ ZEN_B=  22.190000000000001     ,
+ AZI_B= -90.000000000000000     ,
+ INTENSITY_WEIGHT=F,
+ NOISEPOWER= -1.0000000000000000     ,
+ ENERGY_SH=  3624933134.6100001     ,
+ RL_PARAM=T,
+ R_0= 0.29999999999999999     ,
+ L_0=  220.00000000000000     ,
+ FIT_STI=T,
+ X_02=  100.00000000000000     ,
+ LAMX2=  100.00000000000000     ,
+ X_MAX2=  600.00000000000000     ,
+ R_02= 0.28000000119209290     ,
+ L_02=  215.00000000000000     ,
+ ENERGY_SH2= -1.0000000000000000     ,
+ NF_MAX=10         ,
+ QUADSMTH=F,
+ XDEPFRC=T,
+ /
+ No E-field specified
+ starting:  CPU start time:    0.004854[s], wall start time=   65989.656[s]
+ LIBRARY=
+possible fit parameters:
+    J0Q,     R_0,     L_0,   X_max, D_ESmth,      u0, XDepAlp, MollyRd, Shift_x, Shift_y, 
+ Pulse time traces written to file=-testttrace-ddd-ttt.csv
+ Shower current structure written to file=plot/sh_Current.dat
+ data read from file=../runs/data/data_127944584xxx.dat
+ Input-data file could not be found!
+components vShower & B (East, North, UP)=(  0.682  0.000  0.731) & (  0.000 -0.378  0.926)
+alpha_Bz=210.9deg, sin(alpha_Bs)=
+Sin_Bz-test=  -0.35006  -0.35006
+vBxvvB_z-test=   0.73135   0.73135
+alpha_vB= 47.4deg, sin(alpha_vB)= 0.74
+components vxB & vxvxB (East, North, UP)=(  0.375 -0.858 -0.350) & (  0.628  0.513 -0.585)
+   start Initialize @ 10:21:57.203 -------------------------
+last true basis-grid time= 377.695, last observer time= 426.962[ns]
+Refractivity at sea level=   2.920x 10^{-4}, Moliere radius=   0.0[m], J0Q= 0.2200
+f(h) shape 4 with L=0.05[m], L@100m= 7.00[m] index for X-dependence =0.00
+parametrization radial dependence of \lambda; @r=0: 0.05, @r= 1.0m: 0.07, @r= 750.0m:  52.5
+ CoreDistance=  0.71428571428571430      [m], lambda=   5.0000000000000003E-002
+ CoreDistance=   1.0114197539025911      [m], lambda=   7.0799382773181388E-002
+ CoreDistance=   1.4321578860181294      [m], lambda=  0.10025105202126906     
+ CoreDistance=   2.0279178872765566      [m], lambda=  0.14195425210935897     
+ CoreDistance=   2.8715066946774845      [m], lambda=  0.20100546862742394     
+ CoreDistance=   4.0660180322444832      [m], lambda=  0.28462126225711382     
+ CoreDistance=   5.7574313405506992      [m], lambda=  0.40302019383854892     
+ CoreDistance=   8.1524517053991943      [m], lambda=  0.57067161937794364     
+ CoreDistance=   11.543770976608659      [m], lambda=  0.80806396836260619     
+ CoreDistance=   16.345837200377165      [m], lambda=   1.1442086040264017     
+ CoreDistance=   23.145503693952215      [m], lambda=   1.6201852585766550     
+ CoreDistance=   32.773747510124124      [m], lambda=   2.2941623257086889     
+ CoreDistance=   46.407221897617568      [m], lambda=   3.2485055328332297     
+ CoreDistance=   65.712053331387821      [m], lambda=   4.5998437331971473     
+ CoreDistance=   93.047456332412693      [m], lambda=   6.5133219432688891     
+ CoreDistance=   131.75404953898735      [m], lambda=   9.2227834677291138     
+ CoreDistance=   186.56210770454933      [m], lambda=   13.059347539318454     
+ CoreDistance=   264.16964148691761      [m], lambda=   18.491874904084234     
+ CoreDistance=   374.06095129372756      [m], lambda=   26.184266590560931     
+ CoreDistance=   529.66568942289950      [m], lambda=   37.076598259602967     
+ CoreDistance=   750.00007774545747      [m], lambda=   52.500005442182022     
+ Single bump LDF; Energy_sh, L_0, R_0, X_0=   3624933134.6100001        220.00000000000000       0.29999999999999999        166.66666666666663     
+Estimated penetration depth offset at topheight=  178.8    , air density at ground= 0.1229    
+ !!! Warning, X_0=   166.66666666666663       falls above topheight !!!
+ Shower-power:   2266.6666666666670        5.0000000000000000      , add. X-dep. corr. Long function= T , NP_F=  0.15000000596046448     
+ X_max= 900.00, X_0= 166.67, D=  5.000[km], H=  3.657[km], E= 3.62E+09[GeV], FootShift (x,y)=(   24.00,  -20.00) [m], density@Xmax/.06=  1.42  0.02054
+Charge excess max@   4.67[km]= 929.2[g/cm^2]
+ Curr_Xmax= 894.84, D=  5.070[km], H=  3.708[km], F_max=0.109 x 100 keV/m, cos_Zen=0.73 Peak current in x and y:  0.1555E+09   0.000    
+No integrated charge dipole included
+ Moli_tc is set automatically to    50.000000000000000       m, distance from ground to X_max=   5.0000000000000000       km
+Zenith angle= 43.000 degree
+Mesh in observer-time, number before start= 5000, total #=6400, stepsize=0.067[ns], total length of calculated signal= 427.0[ns]
+Down-sampling to1.000[ns], Frequency range upto   0.5[GHz], in steps of   0.9[MHz]
+Frequency filter from  47.6[MHz] till   299.[MHz]
+ Calculate observables at theta=   0.0000000000000000      degree
+ file written: "plot/000.csv"
+ d=    10.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2460E+15   1.0000   0.0000   0.0000
+ d=    20.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3007E+15   1.0000   0.0000   0.0000
+ d=    30.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3293E+15   1.0000   0.0000   0.0000
+ d=    40.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3450E+15   1.0000   0.0000   0.0000
+ d=    50.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3705E+15   1.0000   0.0000   0.0000
+ d=    60.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3843E+15   1.0000   0.0000   0.0000
+ d=    70.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3846E+15   1.0000   0.0000   0.0000
+ d=    80.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3694E+15   1.0000   0.0000   0.0000
+ d=    90.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3415E+15   1.0000   0.0000   0.0000
+ d=   100.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2975E+15   1.0000   0.0000   0.0000
+ d=   110.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2541E+15   1.0000   0.0000   0.0000
+ d=   120.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2103E+15   1.0000   0.0000   0.0000
+ d=   130.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1700E+15   1.0000   0.0000   0.0000
+ d=   140.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1334E+15   1.0000   0.0000   0.0000
+ d=   150.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1046E+15   1.0000   0.0000   0.0000
+ d=   160.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.8054E+14   1.0000   0.0000   0.0000
+ d=   170.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.6108E+14   1.0000   0.0000   0.0000
+ d=   180.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.4586E+14   1.0000   0.0000   0.0000
+ d=   190.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3388E+14   1.0000   0.0000   0.0000
+ d=   200.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2451E+14   1.0000   0.0000   0.0000
+ d=   210.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1761E+14   1.0000   0.0000   0.0000
+ d=   220.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1281E+14   1.0000   0.0000   0.0000
+ d=   230.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.9240E+13   1.0000   0.0000   0.0000
+ d=   240.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.6711E+13   1.0000   0.0000   0.0000
+ d=   250.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.4844E+13   1.0000   0.0000   0.0000
+ d=   260.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3468E+13   1.0000   0.0000   0.0000
+ d=   270.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2476E+13   1.0000   0.0000   0.0000
+ d=   280.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1773E+13   1.0000   0.0000   0.0000
+ d=   290.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1243E+13   1.0000   0.0000   0.0000
+ d=   300.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.8666E+12   1.0000   0.0000   0.0000
+ d=   310.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.6021E+12   1.0000   0.0000   0.0000
+ d=   320.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.4226E+12   1.0000   0.0000   0.0000
+ d=   330.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2956E+12   1.0000   0.0000   0.0000
+ d=   340.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2072E+12   1.0000   0.0000   0.0000
+ d=   350.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1418E+12   1.0000   0.0000   0.0000
+ d=   360.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.9702E+11   1.0000   0.0000   0.0000
+ d=   370.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.6648E+11   1.0000   0.0000   0.0000
+ d=   380.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.4567E+11   1.0000   0.0000   0.0000
+ d=   390.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3210E+11   1.0000   0.0000   0.0000
+ d=   400.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2178E+11   1.0000   0.0000   0.0000
+ d=   410.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1533E+11   1.0000   0.0000   0.0000
+ d=   420.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1033E+11   1.0000   0.0000   0.0000
+ d=   430.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.6884E+10   1.0000   0.0000   0.0000
+ d=   440.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.4276E+10   1.0000   0.0000   0.0000
+ d=   450.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2914E+10   1.0000   0.0000   0.0000
+ d=   460.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1967E+10   1.0000   0.0000   0.0000
+ d=   470.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1462E+10   1.0000   0.0000   0.0000
+ d=   480.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.9659E+09   1.0000   0.0000   0.0000
+ d=   490.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.6695E+09   1.0000   0.0000   0.0000
+ d=   500.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.5162E+09   1.0000   0.0000   0.0000
+ d=   510.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.4156E+09   1.0000   0.0000   0.0000
+ d=   520.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3094E+09   1.0000   0.0000   0.0000
+ d=   530.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3032E+09   1.0000   0.0000   0.0000
+ d=   540.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2764E+09   1.0000   0.0000   0.0000
+ d=   550.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2690E+09   1.0000   0.0000   0.0000
+ d=   560.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2791E+09   1.0000   0.0000   0.0000
+ d=   570.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3018E+09   1.0000   0.0000   0.0000
+ d=   580.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3179E+09   1.0000   0.0000   0.0000
+ d=   590.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3288E+09   1.0000   0.0000   0.0000
+ d=   600.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3356E+09   1.0000   0.0000   0.0000
+ d=   610.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3667E+09   1.0000   0.0000   0.0000
+ d=   620.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3593E+09   1.0000   0.0000   0.0000
+ d=   630.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3434E+09   1.0000   0.0000   0.0000
+ d=   640.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.3103E+09   1.0000   0.0000   0.0000
+ d=   650.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2580E+09   1.0000   0.0000   0.0000
+ d=   660.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2018E+09   1.0000   0.0000   0.0000
+ d=   670.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1138E+09   1.0000   0.0000   0.0000
+ d=   680.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.6260E+08   1.0000   0.0000   0.0000
+ d=   690.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2299E+08   1.0000   0.0000   0.0000
+ d=   700.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2426E+08   1.0000   0.0000   0.0000
+ d=   710.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1019E+09   1.0000   0.0000   0.0000
+ d=   720.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.2564E+09   1.0000   0.0000   0.0000
+ d=   730.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.4188E+09   1.0000   0.0000   0.0000
+ d=   740.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.5576E+09   1.0000   0.0000   0.0000
+ d=   750.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1056E+05   1.0000   0.0000   0.0000
+   MGMR3D, run on 22/10/2026 , stopped at 10:22:35.205 -------------------------

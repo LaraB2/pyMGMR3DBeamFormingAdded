@@ -284,8 +284,8 @@ subroutine CompareRadioFoot ( meqn, nvar, x, nf, r, uiparm, urparm, ufparm )
     chisq=chisq_I + chisq_Q+chisq_U+chisq_V + chisq_scnt
     !write(2,*) 'RadioFit-ReducedChisq',' all=',(chisq)/meqn,'; I=',(chisq_I)/N_ant,'; Q=',(chisq_Q)/N_ant,&
     !     '; U=',(chisq_U)/N_ant,'; V=',(chisq_V)/N_ant, '; norm=',norm*LOFAR2MGMR
-    write(2,"('RadRedChisq; all=',g11.5,'; I=',g11.5,'; Q=',g11.5,'; U=',g11.5,'; V=',g11.5, '; norm=',g11.5, &
-      '; ReNorm=',g11.5'; total chi^2=',g11.5)") &
+    write(2,"('RadRedChisq; all=',g11.5,'; I=',g11.5,'; Q=',g11.5,'; U=',g11.5,'; V=',g11.5, '; norm=',g11.5,' &
+      ; ReNorm=',g11.5'; total chi^2=',g11.5)") &
         chisq/meqn, chisq_I/N_ant, chisq_Q/N_ant, chisq_U/N_ant,chisq_V/N_ant,norm*LOFAR2MGMR, &
         norm*LOFAR2MGMR/(Moli_tc*Moli_tc*(RnrmA-RnrmB* X_max/300)),chisq
     write(*,*) 'ReducedChisq=',(chisq)/meqn

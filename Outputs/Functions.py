@@ -1,4 +1,5 @@
 #from pathlib import Path
+from ExternalFunctions import *
 import pandas as pd
 import numpy as np
 import h5py
@@ -6,6 +7,8 @@ import sys
 import re
 import matplotlib.pyplot as plt
 import os
+import shutil
+import glob
 from contextlib import chdir
 import scipy.fft as fft
 import scipy.optimize as solve
@@ -71,6 +74,7 @@ def GetUniqueValuesWithWeights(distances):
 def GetDataFromKernelFile(PathToKernel):
     Datapd = pd.read_csv(PathToKernel,sep="\s+",skiprows = [0,1,2], header = None)
     Headerpd = pd.read_csv(PathToKernel,sep="\s+",nrows = 1, header = None)
+    Header2pd = np.array(pd.read_csv(PathToKernel,sep="\s+",skiprows = [0],nrows = 1, header = None))
     Datanp = np.array(Datapd)
     xmin = Headerpd[6][0]
     xmax = Headerpd[8][0]
@@ -78,7 +82,8 @@ def GetDataFromKernelFile(PathToKernel):
     ymax = Headerpd[12][0]*1000
     nx = Headerpd[2][0]
     ny = Headerpd[4][0]
-    return xmin,xmax,ymin,ymax,nx,ny,Datanp
+    zeta_f = Header2pd[0,4]
+    return xmin,xmax,ymin,ymax,nx,ny,zeta_f,Datanp
 
     
 def PlotKernel(hdf5FileName,SpecificKernelName,xlabel,ylabel,title,valuemin = 0, valuemax = 0,multip = 1):
@@ -145,11 +150,13 @@ def RunMGMR(NameMGMRoutput, extraFlags = ""):
         os.replace("SIM000001.hdf5","../Outputs/"+NameMGMRoutput+".hdf5")
 
         
-def RunBeamForming(Distances,Counts,zeta_K,Zenithangle_deg,BeamFormOutput):
+def GenerateKernel(Distances,Counts,zeta_K,Zenithangle_deg,BeamFormOutput,DeleteCSV = True,OriginalCodeRunning = False, OnlyHDF5Generation = False):
     """
-    Generates the beamforming Kernel to be used later for reconstruction.
+    Generates the Kernel to be used later for reconstruction.
     Distances is a list of all the distances of each antenna to the core. 
     Counts is the weight of each Antenna. 
+    OriginalCodeRunning is not functional with the rest of the code, purely compatibility to doublecheck the validity of the code. Always keep false. 
+    OnlyHDF5Generation. Always keep false, does not run the kernel generation, but all the rest. Used to not have to rerun the kernel when the hdf5 generation failed.
     """
     CurrentDirectory = os.getcwd()
     with chdir(CurrentDirectory):
@@ -159,7 +166,10 @@ def RunBeamForming(Distances,Counts,zeta_K,Zenithangle_deg,BeamFormOutput):
             file.write(" &BeamPars\n")
             file.write("Base =   'SKx/Coarse'   ! 48 -- 300 MHz\n")
             file.write("DataBase = 'SKA/'\n")
-            file.write("AntennaLayout = .true., DistMax = 500.\n")
+            if OriginalCodeRunning:
+                file.write("AntennaLayout = .false., DistMax = 500.\n")
+            else:
+                file.write("AntennaLayout = .true., DistMax = 500.\n")
             file.write("dN_tr=5\n")
             file.write("N_phir =  5 ! 9 ! 11  !no effect\n")
             file.write("d_h= 0.2  ! no real effect\n")
@@ -177,27 +187,29 @@ def RunBeamForming(Distances,Counts,zeta_K,Zenithangle_deg,BeamFormOutput):
                 file.write(str(Distances[i])+","+str(Counts[i])+"\n")
         os.system("./RunKernelOnly.sh")
         os.chdir("SKx")
-        OutputFile = h5py.File(str(BeamFormOutput)+".hdf5","w")
-        OutputFile.attrs["focalheights"] = Distances
-        for OutputHeight in zeta_K:
-            if OutputHeight > 0: #the fortran code ignores negative values, so we need to ignore those here too. 
-                Frontpart = int(Zenithangle_deg*np.power(10,9)+OutputHeight*np.power(10,6))
-                if Zenithangle_deg <10:
-                    FileName = "Coarsex-SrcKrnl-0"+str(Frontpart)+".z"
-                else:
-                    FileName = "Coarsex-SrcKrnl-"+str(Frontpart)+".z"
-                TempData = GetDataFromKernelFile(FileName)
-                dataset = OutputFile.create_dataset(str(int(OutputHeight*1000)),data= TempData[6])
-                Attributestemp = ["tmin","tmax","DcMin","DcMax","nt","nDc"]
+        OutputFile = h5py.File(str(BeamFormOutput),"w")
+        OutputFile.attrs["focalheights"] = zeta_K
+        filenames = glob.glob("*")
+        for filename in filenames:
+            if filename[-1] == "z" and filename[-2] == ".":
+                TempData = GetDataFromKernelFile(filename)
+                dataset = OutputFile.create_dataset(str(int(TempData[6])),data= TempData[7])
+                Attributestemp = ["tmin","tmax","DcMin","DcMax","nt","nDc","zeta_f"]
                 for attriter in range(len(Attributestemp)):
                     dataset.attrs[Attributestemp[attriter]] = float(TempData[attriter])
                 dataset.attrs["Axes"] = ["Dc","time"]
         OutputFile.close()
-        os.replace(str(BeamFormOutput)+".hdf5","../../../Outputs/"+str(BeamFormOutput)+".hdf5")
+        os.replace(str(BeamFormOutput),"../../../Outputs/"+str(BeamFormOutput))
+        if DeleteCSV == True:
+            os.chdir("..")
+            files = glob.glob('./SKx/*')
+            for f in files:
+                os.remove(f)
+            os.chdir("./SKx")
         return None
 
         
-def fractional_time_shift(signals, dt, shift,weights):
+def fractional_time_shift(signals, dt, shift,weights = None):
     """
     Vital code to do a time shift. Dt and shift need to be both in same time units. 
     """
@@ -210,14 +222,19 @@ def fractional_time_shift(signals, dt, shift,weights):
 
     n_traces, N = signals.shape
     freqs = np.fft.fftfreq(N, d=dt)
-    Weightsarray = np.zeros([len(signals),len(freqs)])
-    for Weightsiter in range(len(weights)):
-        Weightsarray[Weightsiter,:] = weights[Weightsiter]
-    S = np.fft.fft(signals, axis=1)*Weightsarray
-    phase = np.exp(1j * 2 * np.pi * freqs[None, :] * shift[..., None])
-    shifted = np.fft.ifft(S * phase, axis=1).real
-
-    return shifted[0] if was_1d else shifted
+    if np.all(weights == None):
+            S = np.fft.fft(signals, axis=1)
+            phase = np.exp(1j * 2 * np.pi * freqs[None, :] * shift[..., None])
+            shifted = np.fft.ifft(S * phase, axis=1).real
+            return shifted[0] if was_1d else shifted
+    else:
+        Weightsarray = np.zeros([len(signals),len(freqs)])
+        for Weightsiter in range(len(weights)):
+            Weightsarray[Weightsiter,:] = weights[Weightsiter]
+        S = np.fft.fft(signals, axis=1)*Weightsarray
+        phase = np.exp(1j * 2 * np.pi * freqs[None, :] * shift[..., None])
+        shifted = np.fft.ifft(S * phase, axis=1).real
+        return shifted[0] if was_1d else shifted
 
 def BlockFreqFilter(signals,dt,Freqmin,Freqmax):
     """
@@ -230,12 +247,12 @@ def BlockFreqFilter(signals,dt,Freqmin,Freqmax):
     n_traces, N = signals.shape
     freqs = np.fft.rfftfreq(N, d=dt)
     S = np.fft.rfft(signals,axis = 1)
-    Smask = (freqs > Freqmin) & (freqs < Freqmax)
+    Smask = (freqs >= Freqmin) & (freqs <= Freqmax)
     filterfreqs = Smask*S
     EndSignals = np.fft.irfft(filterfreqs,axis = 1)
-    return EndSignals[0] if was_1d else shifted
-    
-def Databeaming(MGMRhdf5,Beamformedhdf5,distances,freqmin = 50*10e6,freqmax = 300*10e6,ant_toffset = 0,Sample_Offset = 0,ConversionToSeconds = 1e-6):
+    return EndSignals[0] if was_1d else EndSignals
+
+def Databeaming(MGMRhdf5,Beamformedhdf5,distances,freqmin = 48*1e6,freqmax = 300*1e6,ant_toffset = 0,Sample_Offset = 0,ConversionToSeconds = 1e-6,observationLvl = 7.6):
     """
     the output will be in the order of the list of distances
     """
@@ -266,7 +283,6 @@ def Databeaming(MGMRhdf5,Beamformedhdf5,distances,freqmin = 50*10e6,freqmax = 30
     """
     To keep track of how often the Antenna loop is done
     """
-    Keepingtrackcounter = 0
     for Antenna in MGMRData["observers"]:
         MGMRAntennafile = MGMRData["observers/"+Antenna]
         Antennapos[IterationStep] = [MGMRAntennafile.attrs["position"][0],MGMRAntennafile.attrs["position"][1],0]
@@ -278,13 +294,13 @@ def Databeaming(MGMRhdf5,Beamformedhdf5,distances,freqmin = 50*10e6,freqmax = 30
     for Focalpoint in range(len(distances)):
         Focalposition = np.zeros([int(Nantennas),3])
         Focalposition[:,2] = distances[Focalpoint]
-        EffRefrac = AtmosphereModel.get_effective_refractivity(ZenithShowerAngle, distances[Focalpoint], 0)[0]
+        EffRefrac = AtmosphereModel.get_effective_refractivity(ZenithShowerAngle, distances[Focalpoint], observationLvl)[0]
         DistanceFocalPointToAntenna = np.linalg.norm(Focalposition-Antennapos,axis = 1)*(EffRefrac+1)
         """
         Height above ground = 7 voor nederland, maar niet zeker of Beamforming code daarmee werkt of hoogte = 0. 
         """
         timedifference = (((DistanceFocalPointToAntenna - Focalposition[:,2]))/scipy.constants.c)
-        ResultMatrix[Focalpoint] = fractional_time_shift(InitialAntennaData,timestep,timedifference,Weights).sum(axis = 0)
+        ResultMatrix[Focalpoint] = fractional_time_shift(InitialAntennaData,timestep,timedifference).sum(axis = 0)
     """
     Above code generates the distances from focal point to antenna, then calculates the time difference in nanoseconds, and then take that timemax and time min 
     """
@@ -302,20 +318,25 @@ def GaisserHillasCurrentProfile(X,Imax,R,L,Xmax):
     """
     inbetweenstep = (1-(R/L)*(Xmax-X))
     Power = 1/np.power(R,2)
-    count = 0
-    for item in inbetweenstep:
-        if item <0:
-            inbetweenstep[count] = 0
-        count += 1
+    for item in range(len(inbetweenstep)):
+        if inbetweenstep[item] <0:
+            inbetweenstep[item] = 0
     return Imax*np.power(inbetweenstep,Power)*np.exp((Xmax-X)/(L*R))
 
     
-def CalculateWeightingFunction(kernelhdf5,LargestCalcDistance,WeightingFunctionhdf5):
-    CurrentDirectory = os.getcwd()
+def CalculateWeightingFunction(kernelhdf5,LargestCalcDistance,WeightingFunctionhdf5,freqmin = 48*1e6,freqmax = 300*1e6):
     Kernel = h5py.File(kernelhdf5)
     hdf5WeightingFile = h5py.File(WeightingFunctionhdf5,"w")
-    Attributestemp = ["DcMin","DcMax","nDc"]
-    PKR = CalculatePKR(Kernel,LargestCalcDistance)
+    Attributestemp = ["DcMin","DcMax","nDc","tmin","tmax","nt"]
+    dt = 0
+    for Db in Kernel:
+        nt = Kernel[Db].attrs["nt"]
+        tmin = Kernel[Db].attrs["tmin"]
+        tmax = Kernel[Db].attrs["tmax"]
+        dt = ((tmax-tmin)/nt)*(1e-9)
+        break
+    PKR = CalculatePKR(kernelhdf5,LargestCalcDistance)
+    PKRFilter = BlockFreqFilter(PKR,dt,freqmin,freqmax)
     DbCount = len(Kernel)
     for Db in Kernel:
         tempdata = np.dot(Kernel[Db],PKR)
@@ -324,7 +345,6 @@ def CalculateWeightingFunction(kernelhdf5,LargestCalcDistance,WeightingFunctionh
             hdf5WeightingFile[Db].attrs[attribute] = Kernel[Db].attrs[attribute]
     hdf5WeightingFile.close()
 
-    
 def MinimiseChisquare(MGMRhdf5,Kernelhdf5,LargestCalcDistance,WeightingFunctionhdf5,DataBeamedDatahdf5,ConversionToNanoS = 1000):
     """
     ConversionToNanoS is the conversion factor to get the units of time from the Datafile to Nanoseconds, which is used for the calculations in this function. 
@@ -391,18 +411,31 @@ def MinimiseChisquare(MGMRhdf5,Kernelhdf5,LargestCalcDistance,WeightingFunctionh
     """
     return result
 
-def MGMRBeamforminginput(MGMRINPUTLOC):
-    RangeList = np.arange(1,76)+100000
+def MGMRBeamforminginput(MGMRINPUTLOC,MAINMGMRCODE = True,amntOfAntennas = 75):
+    """
+    MAINMGMRCODE is to differentiate between two different naming conventions for th time traces files. 
+    False is for theta = 0 th_AAII with AA the angle in degrees(rounded to 10 degrees) and II the number of the antenna. 
+    True is for theta = 0 thAAAdII with AAA the angle in degrees and II the nummber of the antenna. 
+    """
+    RangeList = np.arange(1,amntOfAntennas+1)+100000
+    RangelistMAINCODE = np.arange(1,amntOfAntennas+1)+100
     #MGMRHDF5 = h5py.File(NameMGMROUTPUT,"w")
-    AntennaData = np.zeros([75,1094])
-    for iteration in range(75):
-        AntennaFileName = "th_"+str(RangeList[iteration])[1:]+".csv"
+    AntennaData = np.array([])
+    if MAINMGMRCODE:
+        AntennaData = np.zeros([75,1092])
+    else:
+        AntennaData = np.zeros([75,1094])
+
+    for iteration in range(amntOfAntennas):
+        if MAINMGMRCODE:
+            AntennaFileName = "th000d"+str(RangelistMAINCODE[iteration])[1:]+".csv"
+        else:
+            AntennaFileName = "th_"+str(RangeList[iteration])[1:]+".csv"
         AntennaFilelist = str(MGMRINPUTLOC)+ "/" + AntennaFileName
         Rawdata = pd.read_csv(AntennaFilelist, sep="\s+", engine='python', comment='!', header=None)
         RawdataArray = np.array(Rawdata)
         AntennaData[iteration] = RawdataArray[:,1]
-    return AntennaData
-
+    return AntennaData               
 def DatabeamingBeamforming(OutputName,distances,freqmin = 48*10e6,freqmax = 300*10e6,ant_toffset = 0,Sample_Offset = 0,ConversionToSeconds = 1e-9):
     """
     the output will be in the order of the list of distances

@@ -29,7 +29,8 @@ HDF5_ENABLED=true
 PLOT_OUTPUT_DIR=""
 RESULT_DIR=""
 HDF5_FILENAME="$(dirname "$INPUT_FILE")/${BASENAME}.hdf5"
-
+THETA_ANGLE= false
+ANGLE_VALUE=0
 # --- Parse flags ---
 # Loop through all provided command-line arguments to parse flags.
 while [[ $# -gt 0 ]]; do
@@ -55,13 +56,27 @@ while [[ $# -gt 0 ]]; do
             RESULT_DIR=$2
             shift 2
             ;;
+        --angle)
+            #Check if the value is missing or is another flag
+            if [ -z "$2" ] || [[ "$2" == --* ]]; then
+                echo "Error: --angle requires a value."
+                exit 1
+            fi
+            #Ensure the value is actually a number (integer or float)
+            if [[ ! "$2" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+                echo "Error: --angle value '$2' must be a valid number."
+                exit 1
+            fi
+            ANGLE_VALUE=$2
+            THETA_ANGLE=true
+            shift 2
+            ;;
         *)
             echo "Warning: Unrecognized argument '$1'. Ignoring."
             shift
             ;;
     esac
 done
-
 # Create the plot output directory if plotting is enabled and it doesn't exist.
 if $PLOT_ENABLED && [ -n "$PLOT_OUTPUT_DIR" ]; then
     mkdir -p "$PLOT_OUTPUT_DIR"
@@ -96,9 +111,6 @@ cd "${RUN_FOLDER}" || { echo "Error: Could not change back to run directory ${RU
 # Create a temporary 'plot' directory within the run folder for intermediate output.
 # Execute the MGMR program, feeding it the input file's content.
 mkdir -p "${RUN_FOLDER}/plot"
-echo "Preparing Atmospheric Parameters..."
-# Run the python script first. It creates 'current_atm.dat'
-python3 "${RUN_FOLDER}/atm_models.py" "$INPUT_FILE"
 "${PROG_DIR}/MGMR3D_fit-v5" < "$INPUT_FILE"
 
 # --- Plotting with GLE and Python ---
@@ -154,7 +166,7 @@ except ImportError as e:
     exit(1)
 EOF
         if [ $? -eq 0 ]; then
-            python3 "${RUN_FOLDER}/MGMR_HDF5.py" "${HDF5_FILENAME}" "${INPUT_FILE}" "${RUN_FOLDER}/plot/FitResult.dat" "${RUN_FOLDER}/plot/sh_Current.dat" "${RUN_FOLDER}/plot/"
+            python3 "${RUN_FOLDER}/MGMR_HDF5.py" "${HDF5_FILENAME}" "${INPUT_FILE}" "${RUN_FOLDER}/plot/FitResult.dat" "${RUN_FOLDER}/plot/sh_Current.dat" "${RUN_FOLDER}/plot/" "${THETA_ANGLE}" "${ANGLE_VALUE}"
         else
             echo "Skipping HDF5 conversion due to missing libraries."
         fi

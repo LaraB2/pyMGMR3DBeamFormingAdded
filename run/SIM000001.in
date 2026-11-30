@@ -1,49 +1,56 @@
-! =?
-&ShPars 
-IntegrateCurrent=-0.01 
+!=? write namelist to stdout (omit !) ++++++++++++++++++++++++++++ Pragati ++++++++++++++++++++++++++
+ &ShPars IntegrateCurrent=-0.01
 Intensity_Weight=.false.
-MOLIERERADIUS=  50.0
-StParRange = -11    ! in down-sampled sample times for calculation of Stokes parameters
+OBSDIST_DIM=75 
+!SAMPLINGTIME=5.     ! in [ns]
+! SamplingTime=0.5
+Fit_stI=.true 
+!StParRange = 11    ! in down-sampled sample times for calculation of Stokes parameters
+StParRange = 150    ! in down-sampled sample times for calculation of Stokes parameters= number of time-trace samples written to file
+MOLIERERADIUS= 0  ! Used the default, varying for small xmax, 50 for large values
 F_lim=1.
-J0T = 14.77
-D_ESmooth= 7.
-u0 = 10.
-AlternativeSmooth = .true.
-J0Q=0.21
-ObsDist_dim= 80
-Fit_StI = .false.
-RnrmA=3.25, RnrmB=0.65
-! ------------------
-Zen_sh=45.0
-Azi_sh=80.0
-nu_min=0 
-nu_max=10000
-zen_B=22.19
-azi_B=-90.   ! direction magnetic field at LOFAR (49.5 mu T)
-atm_model_id=1,    !
-GroundLevel=760, ! Height of South Pole station in meters
-SAMPLINGTIME=0.2     ! in [ns]
-! ------------------
-lamx=82.15
-X_0=10.0
-X_max=696.05
-energy_sh=4217212.07
-! ------------------
-lamx2=100.0
-X_02=  749.62
-X_MAX2=  1121.3
-ENERGY_SH2= -421721.0
-! ------------------
-OutFileLabel="SIM000001"
-X_max=696.05
+J0Q=0.22 
+J0T = 14.77, zen_B=22.19 , azi_B=-90.   ! direction magnetic field at LOFAR (49.5 mu T)
+RL_param=.true. , R_0=0.3 , L_0=220, 
+!X_max=674 , GROUNDLEVEL=  7.6
+!L_0=40,
+!R_0=0.5
+ tTrace_step=0.020
+SAMPLINGTIME=1.     ! in [ns]
+nu_min=48. ,  nu_max= 300.
+!J0Q=0.0 
+!Zen_sh=43. , X_max=860 ! okay
+!Zen_sh=43. , X_max=700 ! 
+!Zen_sh=43. , X_max=800 !  
+!Zen_sh=43. , X_max=1000 !  
+!Zen_sh=43. , X_max=1100 !  
+Zen_sh=43. , X_max=900 !  
+ energy_sh=3624933134.61
+! 48 -- 300 MHz
+!PlotBase="plot00-up-L040R" ! SKA, 50-330 MHz  , 1ns sampling
 &end
 
- 0.0, 0.0 ,0 -0.0  ! shift_x [m], shift_y [m], alpha_vB [deg]  !30,10 or 10,20 or -10,30?
+24. -20   ! shift_x [m], shift_y [m], alpha_vB [deg]  !30,10 or 10,20 or -10,30?
 
- step
-     
-   -4,  16, 17, 19, 20, 21, -15
- "data/data_275251207_cut.dat"  
+xxstep
 
-grid  10. 
-=================================  nohup ./MGMR3D_TC.sh  >MGMR3D_TC.log 2>&1  &  
+-4,9,10,-11, -12, -13, 15, 16, 17, -19, 20, 21, -15
+"../runs/data/data_127944584xxx.dat" "-test" 
+
+
+ theta 0.    " "  pulse
+
+   --- ---------- -------- ------------- -   nohup ./MGMR3D2-test.sh  >MGMR3D2-L40.log 2>&1  & 
+call GLE -d jpg -r 300 -o plot00-up-hcoarse\SrcKrnlMap-50_01000000.jpg  %GLEscr%\SrcKrnlFiltMap.gle %Workdir%/plot00-up-hcoarse\SrcKrnl-50_01000000
+call GLE -d jpg -r 300 -o plot00-up-hcoarse\SrcKrnlFiltMap-50_01000000.jpg  %GLEscr%\SrcKrnlFiltMap.gle %Workdir%/plot00-up-hcoarse\SrcKFilt-50_01000000
+
+step
+     8.100      103.121        -76.7   ;    8.100      103.121        -76.7   ;   42.325       94.035
+     6.167      192.267         84.9   ;    6.167       99.815         65.9   ;  -87.771      -47.533
+     5.004       90.960       -182.7   ;    5.004      107.858        117.7   ;  -18.333     -106.288
+
+
+call GLE -d jpg -r 300 -o plot00-up-hcoarse/Test_Weight.jpg  %GLEscr%\Test_Weight.gle %Workdir%/plot00-up-hcoarse/
+call GLE -d jpg -r 300 -o plot00-up-hcoarse/testKernel.jpg  %GLEscr%\Test_kernel_1-3.gle %Workdir%/plot00-up-hcoarse/
+call GLE -d jpg -r 300 -o plot00-up-hcoarse/WPSF.jpg  %GLEscr%\W_PSF.gle %Workdir%/plot00-up-hcoarse/
+call GLE -d jpg -r 300 -o plot00-up-hcoarse/currents.jpg  %GLEscr%\BeamFormCurr.gle %Workdir%/plot00-up-hcoarse/

@@ -234,6 +234,22 @@ def add_timetraces_to_observers(hdf5_path, trace_dir):
 
     print(f"Stored time traces for all antennas in: '{hdf5_path}'")
 
+def add_observers_to_hdf5theta(hdf5_path, trace_dir,Theta_value,inputs_dict):
+
+    angle_string = str(Theta_value+100000)[-3:]+".csv"
+    FirstFile = trace_dir/angle_string
+    columns = np.array(["distance","theta","I","Q/I","U/I","V/I"])
+    k = pd.read_csv(FirstFile,sep=r"\s*,\s*|\s+",engine = "python",comment='!',names = columns)
+    with h5py.File(hdf5_path, "a") as f:
+        fit_grp = f.require_group("observers")
+        for item in k["distance"]:
+            antennaname = str("th"+str(Theta_value+100000)[-3:]+"d"+str(int(item/10+10000))[3:]+".csv")
+            Rawdata = pd.read_csv(trace_dir/antennaname, sep="\s+", engine='python', comment='!', header=None)
+            RawdataArray = Rawdata.to_numpy(dtype='f8')[:,1]
+            ant_grp = fit_grp.create_dataset(str(Theta_value+100000)[-3:]+"d"+str(int(item/10+10000))[3:],data = RawdataArray)
+            ant_grp.attrs["position"] = np.array([item*np.cos(np.radians(Theta_value)),item*np.sin(np.radians(Theta_value))])
+            ant_grp.attrs["stepsize in ns"] = float(inputs_dict["SAMPLINGTIME"])
+            ant_grp.attrs["AmntTimeSamples"] = int(RawdataArray.shape[0])
 if __name__ == "__main__":
     
     hdf5_path = Path(sys.argv[1])
@@ -241,6 +257,8 @@ if __name__ == "__main__":
     fitresult_path = Path(sys.argv[3])
     sh_current_path = Path(sys.argv[4])
     trace_dir = Path(sys.argv[5])
+    Theta_angle = bool(sys.argv[6])
+    Theta_value = int(sys.argv[7])
     
     if not file_path_inputs.exists():
         print(f"Error: File '{file_path_inputs}' not found.")
@@ -248,7 +266,10 @@ if __name__ == "__main__":
         
     if not fitresult_path.exists():
         print(f"Error: File '{fitresult_path}' not found.")
-        sys.exit(1)
+        if not Theta_angle:
+            sys.exit(1)
+        else:
+            print("continuing since not necessary with theta angle")
 
     if not sh_current_path.exists():
         print(f"Error: File '{fitresult_path}' not found.")
@@ -262,8 +283,10 @@ if __name__ == "__main__":
     
     inputs_dict = parse_mgmr_infile(file_path_inputs)
     write_inputs_to_hdf5(hdf5_path, inputs_dict)
-            
-    #add_observers_to_hdf5(hdf5_path, fitresult_path)
+    if not Theta_angle:  
+        add_observers_to_hdf5(hdf5_path, fitresult_path)
+    else:
+        add_observers_to_hdf5theta(hdf5_path, trace_dir,Theta_value,inputs_dict)
     add_timetraces_to_observers(hdf5_path, trace_dir)
     add_atmosphere_to_hdf5(hdf5_path, sh_current_path)
 
