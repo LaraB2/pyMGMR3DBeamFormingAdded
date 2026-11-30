@@ -9,7 +9,10 @@ import matplotlib.pyplot as plt
 import os
 import shutil
 import glob
-from contextlib import chdir
+if sys.version_info < (3, 11): 
+    from contextlib_chdir import chdir
+else:
+    from contextlib import chdir
 import scipy.fft as fft
 import scipy.optimize as solve
 import scipy.constants

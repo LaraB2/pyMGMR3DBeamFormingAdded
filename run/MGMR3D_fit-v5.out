@@ -1,5 +1,5 @@
    ----- MGMR3D_fit release of v5.1, March 2023      -------------------------
-   ----- run on 30/11/2026 , started at 17:14:40.652 -------------------------
+   ----- run on 30/11/2026 , started at 18:24:26.377 -------------------------
 Mesh in height, number=2000, stepsize=10.0[m], max height=20.0[km]
 Mesh in distance from core, number= 75, stepsize= 10.0[m]
  (L,R) parametrization used for long. sh. profile with L=   220.00000000000000      , R=  0.29999999999999999     
@@ -61,7 +61,7 @@ Mesh in distance from core, number= 75, stepsize= 10.0[m]
  XDEPFRC=T,
  /
  No E-field specified
- starting:  CPU start time:    0.001360[s], wall start time=    8620.900[s]
+ starting:  CPU start time:    0.005079[s], wall start time=   12806.625[s]
  LIBRARY=
 possible fit parameters:
     J0Q,     R_0,     L_0,   X_max, D_ESmth,      u0, XDepAlp, MollyRd, Shift_x, Shift_y, 
@@ -75,7 +75,7 @@ Sin_Bz-test=  -0.35006  -0.35006
 vBxvvB_z-test=   0.73135   0.73135
 alpha_vB= 47.4deg, sin(alpha_vB)= 0.74
 components vxB & vxvxB (East, North, UP)=(  0.375 -0.858 -0.350) & (  0.628  0.513 -0.585)
-   start Initialize @ 17:14:40.652 -------------------------
+   start Initialize @ 18:24:26.379 -------------------------
 last true basis-grid time= 377.695, last observer time= 426.962[ns]
 Refractivity at sea level=   2.920x 10^{-4}, Moliere radius=   0.0[m], J0Q= 0.2200
 f(h) shape 4 with L=0.05[m], L@100m= 7.00[m] index for X-dependence =0.00
@@ -191,4 +191,4 @@ Frequency filter from  47.6[MHz] till   299.[MHz]
  d=   730.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.4188E+09   1.0000   0.0000   0.0000
  d=   740.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.5576E+09   1.0000   0.0000   0.0000
  d=   750.0[m], phi=     0.0[deg], I,Q/I,V/I,U/I=   0.1056E+05   1.0000   0.0000   0.0000
-   MGMR3D, run on 30/11/2026 , stopped at 17:15: 5.875 -------------------------
+   MGMR3D, run on 30/11/2026 , stopped at 18:25: 9.425 -------------------------
